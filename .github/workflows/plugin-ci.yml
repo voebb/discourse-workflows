@@ -4,7 +4,7 @@ on:
   workflow_call:
     secrets:
       ssh_private_key:
-        required: true
+        required: false
       slack_webhook_url:
         required: true
 
