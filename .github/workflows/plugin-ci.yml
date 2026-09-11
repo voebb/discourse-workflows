@@ -47,7 +47,7 @@ jobs:
     # an unattended workflow_dispatch (manual re-run, or a d-compat verify
     # dispatched by create-d-compat-branch.yml).
     if: failure() && github.event_name == 'workflow_dispatch'
-    uses: voebb/discourse-workflows/.github/workflows/notify-failure.yml@v1
+    uses: voebb/discourse-workflows/.github/workflows/notify-failure.yml@main
     with:
       label: >-
         ${{ startsWith(github.ref_name, 'd-compat/')

@@ -56,7 +56,7 @@ jobs:
   notify:
     needs: [snapshot, create, test]
     if: failure()
-    uses: voebb/discourse-workflows/.github/workflows/notify-failure.yml@v1
+    uses: voebb/discourse-workflows/.github/workflows/notify-failure.yml@main
     with:
       label: "Create new d-compat branch"
     secrets:
