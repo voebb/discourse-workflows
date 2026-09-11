@@ -1,0 +1,63 @@
+name: Create new d-compat branch
+
+on:
+  workflow_call:
+    secrets:
+      slack_webhook_url:
+        required: true
+
+concurrency:
+  group: d-compat-branch-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      latest: ${{ steps.branches.outputs.latest }}
+    steps:
+      - id: branches
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          latest=$(gh api "repos/$REPO/git/matching-refs/heads/d-compat/" \
+            --jq '.[].ref | sub("refs/heads/"; "")' | sort -V | tail -1)
+          echo "latest=$latest" >> "$GITHUB_OUTPUT"
+
+  create:
+    needs: snapshot
+    uses: discourse/.github/.github/workflows/create-d-compat-branch.yml@v1
+
+  test:
+    needs: [snapshot, create]
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Dispatch the plugin pipeline when a new d-compat branch was created
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          latest=$(gh api "repos/$REPO/git/matching-refs/heads/d-compat/" \
+            --jq '.[].ref | sub("refs/heads/"; "")' | sort -V | tail -1)
+
+          if [ "$latest" = "${{ needs.snapshot.outputs.latest }}" ]; then
+            echo "No new d-compat branch (latest is still '${latest:-none}'); nothing to do."
+            exit 0
+          fi
+
+          echo "New branch $latest; dispatching discourse-plugin.yml"
+          gh workflow run discourse-plugin.yml --ref "$latest" --repo "$REPO"
+
+  notify:
+    needs: [snapshot, create, test]
+    if: failure()
+    uses: voebb/discourse-workflows/.github/workflows/notify-failure.yml@v1
+    with:
+      label: "Create new d-compat branch"
+    secrets:
+      SLACK_WEBHOOK_URL: ${{ secrets.slack_webhook_url }}

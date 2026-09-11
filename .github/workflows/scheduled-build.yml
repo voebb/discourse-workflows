@@ -1,0 +1,50 @@
+name: Scheduled build
+
+on:
+  workflow_call:
+    inputs:
+      floating_ref:
+        description: "Discourse core's floating ref to resolve and pin to, e.g. 'release' or 'latest'"
+        required: true
+        type: string
+      label:
+        description: "Human-readable label for Slack, e.g. 'Daily build' or 'Weekly build'"
+        required: true
+        type: string
+    secrets:
+      ssh_private_key:
+        required: true
+      slack_webhook_url:
+        required: true
+
+jobs:
+  resolve-core-ref:
+    runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ steps.resolve.outputs.sha }}
+    steps:
+      - name: Resolve floating ref to its current commit
+        id: resolve
+        env:
+          floating_ref: ${{ inputs.floating_ref }}
+        run: |
+          sha=$(git ls-remote https://github.com/discourse/discourse "$floating_ref" | awk '{print $1}' | tail -1)
+          echo "Pinning build to discourse/discourse@$sha ($floating_ref)"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
+  ci:
+    needs: resolve-core-ref
+    uses: discourse/.github/.github/workflows/discourse-plugin.yml@v1
+    with:
+      core_ref: ${{ needs.resolve-core-ref.outputs.sha }}
+    secrets:
+      ssh_private_key: ${{ secrets.ssh_private_key }}
+
+  notify:
+    needs: [resolve-core-ref, ci]
+    if: failure()
+    uses: voebb/discourse-workflows/.github/workflows/notify-failure.yml@v1
+    with:
+      label: ${{ inputs.label }}
+    secrets:
+      SLACK_WEBHOOK_URL: ${{ secrets.slack_webhook_url }}
