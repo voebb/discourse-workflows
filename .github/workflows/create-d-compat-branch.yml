@@ -35,6 +35,7 @@ jobs:
     needs: [snapshot, create]
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       actions: write
     steps:
       - name: Dispatch the plugin pipeline when a new d-compat branch was created
