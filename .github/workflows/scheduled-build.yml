@@ -22,6 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       sha: ${{ steps.resolve.outputs.sha }}
+      already_built: ${{ steps.lookup.outputs.cache-hit }}
     steps:
       - name: Resolve floating ref to its current commit
         id: resolve
@@ -29,16 +30,39 @@ jobs:
           floating_ref: ${{ inputs.floating_ref }}
         run: |
           sha=$(git ls-remote https://github.com/discourse/discourse "$floating_ref" | awk '{print $1}' | tail -1)
+          if [ -z "$sha" ]; then
+            echo "::error::Could not resolve discourse/discourse '$floating_ref' to a commit"
+            exit 1
+          fi
           echo "Pinning build to discourse/discourse@$sha ($floating_ref)"
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
 
+      - name: Check whether this plugin and core commit already passed
+        id: lookup
+        uses: actions/cache/restore@v6
+        with:
+          path: .build-passed
+          key: passed-${{ github.sha }}-${{ steps.resolve.outputs.sha }}
+          lookup-only: true
+
   ci:
     needs: resolve-core-ref
+    if: github.event_name != 'schedule' || needs.resolve-core-ref.outputs.already_built != 'true'
     uses: discourse/.github/.github/workflows/discourse-plugin.yml@v1
     with:
       core_ref: ${{ needs.resolve-core-ref.outputs.sha }}
     secrets:
       ssh_private_key: ${{ secrets.ssh_private_key }}
+
+  mark-passed:
+    needs: [resolve-core-ref, ci]
+    runs-on: ubuntu-latest
+    steps:
+      - run: touch .build-passed
+      - uses: actions/cache/save@v6
+        with:
+          path: .build-passed
+          key: passed-${{ github.sha }}-${{ needs.resolve-core-ref.outputs.sha }}
 
   notify:
     needs: [resolve-core-ref, ci]
