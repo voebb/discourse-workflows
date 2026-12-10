@@ -8,14 +8,15 @@ on:
         required: true
         type: string
       label:
-        description: "Human-readable label for Slack, e.g. 'Daily build' or 'Weekly build'"
-        required: true
+        description: "Deprecated. Accepted for compatibility with existing callers."
+        required: false
         type: string
     secrets:
       ssh_private_key:
         required: false
       slack_webhook_url:
-        required: true
+        description: "Deprecated. Accepted for compatibility with existing callers."
+        required: false
 
 jobs:
   resolve-core-ref:
@@ -63,12 +64,3 @@ jobs:
         with:
           path: .build-passed
           key: passed-${{ github.sha }}-${{ needs.resolve-core-ref.outputs.sha }}
-
-  notify:
-    needs: [resolve-core-ref, ci]
-    if: failure()
-    uses: voebb/discourse-workflows/.github/workflows/notify-failure.yml@main
-    with:
-      label: ${{ inputs.label }}
-    secrets:
-      SLACK_WEBHOOK_URL: ${{ secrets.slack_webhook_url }}

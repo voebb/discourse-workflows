@@ -4,7 +4,8 @@ on:
   workflow_call:
     secrets:
       slack_webhook_url:
-        required: true
+        description: "Deprecated. Accepted for compatibility with existing callers."
+        required: false
 
 concurrency:
   group: d-compat-branch-${{ github.repository }}
@@ -53,12 +54,3 @@ jobs:
 
           echo "New branch $latest; dispatching discourse-plugin.yml"
           gh workflow run discourse-plugin.yml --ref "$latest" --repo "$REPO"
-
-  notify:
-    needs: [snapshot, create, test]
-    if: failure()
-    uses: voebb/discourse-workflows/.github/workflows/notify-failure.yml@main
-    with:
-      label: "Create new d-compat branch"
-    secrets:
-      SLACK_WEBHOOK_URL: ${{ secrets.slack_webhook_url }}

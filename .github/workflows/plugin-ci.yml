@@ -6,7 +6,8 @@ on:
       ssh_private_key:
         required: false
       slack_webhook_url:
-        required: true
+        description: "Deprecated. Accepted for compatibility with existing callers."
+        required: false
 
 jobs:
   resolve-core-ref:
@@ -56,18 +57,3 @@ jobs:
         with:
           path: .build-passed
           key: passed-${{ github.sha }}-${{ needs.resolve-core-ref.outputs.sha }}
-
-  notify:
-    needs: [resolve-core-ref, ci]
-    # Push/PR failures are visible on the PR / commit already - only alert for
-    # an unattended workflow_dispatch (manual re-run, or a d-compat verify
-    # dispatched by create-d-compat-branch.yml).
-    if: failure() && github.event_name == 'workflow_dispatch'
-    uses: voebb/discourse-workflows/.github/workflows/notify-failure.yml@main
-    with:
-      label: >-
-        ${{ startsWith(github.ref_name, 'd-compat/')
-            && format('d-compat CI ({0})', github.ref_name)
-            || format('Plugin pipeline ({0})', github.ref_name) }}
-    secrets:
-      SLACK_WEBHOOK_URL: ${{ secrets.slack_webhook_url }}
