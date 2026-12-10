@@ -4,6 +4,10 @@ This repository contains reusable GitHub Actions workflows for Discourse themes 
 
 ## Plugin Pipelines
 
+The [Wiblio plugin](https://github.com/voebb/wiblio) uses the shared workflows
+for its [release builds](https://github.com/voebb/wiblio/actions/workflows/daily-build.yml)
+and [latest builds](https://github.com/voebb/wiblio/actions/workflows/weekly-build.yml).
+
 | Plugin                                                                        | Discourse version | Status                                                                                                                                                                                                  |
 | ----------------------------------------------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [zlb-community](https://github.com/voebb/zlb-community)                       | `release`         | [![Daily build](https://github.com/voebb/zlb-community/actions/workflows/daily-build.yml/badge.svg)](https://github.com/voebb/zlb-community/actions/workflows/daily-build.yml)                          |
