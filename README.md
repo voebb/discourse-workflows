@@ -8,6 +8,11 @@ The [Wiblio plugin](https://github.com/voebb/wiblio) uses the shared workflows
 for its [release builds](https://github.com/voebb/wiblio/actions/workflows/daily-build.yml)
 and [latest builds](https://github.com/voebb/wiblio/actions/workflows/weekly-build.yml).
 
+The [Wiblio PDF Viewer](https://github.com/voebb/wiblio-pdf-viewer) runs its
+[plugin and browser tests](https://github.com/voebb/wiblio-pdf-viewer/actions/workflows/discourse-plugin.yml)
+and [d-compat checks](https://github.com/voebb/wiblio-pdf-viewer/actions/workflows/d-compat-branch.yml)
+for Discourse 2026.12 and newer.
+
 | Plugin                                                                        | Discourse version | Status                                                                                                                                                                                                  |
 | ----------------------------------------------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [zlb-community](https://github.com/voebb/zlb-community)                       | `release`         | [![Daily build](https://github.com/voebb/zlb-community/actions/workflows/daily-build.yml/badge.svg)](https://github.com/voebb/zlb-community/actions/workflows/daily-build.yml)                          |
