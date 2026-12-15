@@ -11,9 +11,9 @@
 
 ## Builds
 
-**1 theme · 5 components · 6 plugins**
+**1 theme · 5 components · 7 plugins**
 
-Open a project to see its repository. Use **Team files** to inspect the CI and compatibility workflows.
+Open a project to see its repository. The workflow links show the Team versions of CI and compatibility checks. Office maintains its own workflow on `main`.
 
 | Theme and components                                        | Team files                                                                                      | CI runs                                                                                             |
 | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
@@ -24,12 +24,13 @@ Open a project to see its repository. Use **Team files** to inspect the CI and c
 | [Status Update][wiblio-status-update]                       | [CI][wiblio-status-update-ci] · [d‑compat][wiblio-status-update-d-compat]                       | `main` [![CI on main][wiblio-status-update-badge]][wiblio-status-update-runs]                       |
 | [Topic Draft Confirmation][wiblio-topic-draft-confirmation] | [CI][wiblio-topic-draft-confirmation-ci] · [d‑compat][wiblio-topic-draft-confirmation-d-compat] | `main` [![CI on main][wiblio-topic-draft-confirmation-badge]][wiblio-topic-draft-confirmation-runs] |
 
-| Plugins                                             | Team files                                                                              | CI runs                                                                                     |
+| Plugins                                             | Workflow files                                                                          | CI runs                                                                                     |
 | --------------------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
 | [Wiblio Community][wiblio]                          | [CI][wiblio-ci] · [d‑compat][wiblio-d-compat]                                           | `main` [View runs][wiblio-runs]                                                             |
 | [Easy Access][wiblio-easy-access]                   | [CI][wiblio-easy-access-ci] · [d‑compat][wiblio-easy-access-d-compat]                   | `Team` [![CI on Team][wiblio-easy-access-badge]][wiblio-easy-access-runs]                   |
 | [Imprint][wiblio-imprint]                           | [CI][wiblio-imprint-ci] · [d‑compat][wiblio-imprint-d-compat]                           | `Team` [![CI on Team][wiblio-imprint-badge]][wiblio-imprint-runs]                           |
 | [Logo Generator][wiblio-logo-generator]             | [CI][wiblio-logo-generator-ci] · [d‑compat][wiblio-logo-generator-d-compat]             | `Team` [![CI on Team][wiblio-logo-generator-badge]][wiblio-logo-generator-runs]             |
+| [Wiblio Office][wiblio-office]                      | [CI on main][wiblio-office-ci]                                                          | `main` [View runs][wiblio-office-runs]                                                      |
 | [PDF Viewer][wiblio-pdf-viewer]                     | [CI][wiblio-pdf-viewer-ci] · [d‑compat][wiblio-pdf-viewer-d-compat]                     | `main` [![CI on main][wiblio-pdf-viewer-badge]][wiblio-pdf-viewer-runs]                     |
 | [Topic Type Selection][wiblio-topic-type-selection] | [CI][wiblio-topic-type-selection-ci] · [d‑compat][wiblio-topic-type-selection-d-compat] | `Team` [![CI on Team][wiblio-topic-type-selection-badge]][wiblio-topic-type-selection-runs] |
 
@@ -41,6 +42,7 @@ Open a project to see its repository. Use **Team files** to inspect the CI and c
 - **Theme and components** run against `latest`. Calendar Event Hover adds Node tests. Status Update also checks `release/2026.7`.
 - **Wiblio, Easy Access, Imprint and Topic Type Selection** test `release` and `latest`.
 - **Logo Generator** targets `latest`. **PDF Viewer** tests `latest`, Chromium and Firefox and adds `release` once stable Discourse reaches `2026.12`.
+- **[Wiblio Office][wiblio-office]** tests [Discourse 2026.10.0][office-core] on pushes to `main` and pull requests. The [original plugin][office-source] is by [Ralf Stockmann (@rstockm)][office-author].
 - **Compatibility branches** select their matching `release/YYYY.M`. The candidate check uses the exact Core commit.
 
 </details>
@@ -63,7 +65,7 @@ The **Team schedule** sets all twelve compatibility jobs to Monday at 02:17 UTC 
 
 ## Compatibility
 
-The [Team branch template](templates/d-compat-branch.yml.in) covers all twelve Wiblio repositories. The first eligible stable release is **2026.11** for ten projects and **2026.12** for Logo Generator and PDF Viewer.
+The [Team branch template](templates/d-compat-branch.yml.in) covers twelve Wiblio repositories. Office runs its own CI without a compatibility schedule. The first eligible stable release is **2026.11** for ten projects and **2026.12** for Logo Generator and PDF Viewer.
 
 1. **Resolve** the newest stable `vYYYY.M.0` tag and the commit on `release/YYYY.M`. Below the minimum version, the job records a waiting message in the summary.
 2. **Test** the default branch against that Core commit before creating a missing `d-compat/YYYY.M` branch. If the default branch moves during the test, rerun the job.
@@ -110,7 +112,7 @@ make format-check
 ```
 
 <details>
-<summary><strong>Sync the twelve Wiblio repositories</strong></summary>
+<summary><strong>Sync the twelve repositories with compatibility workflows</strong></summary>
 
 Check out the repositories listed under [Builds](#builds) alongside `discourse-workflows`, using the repository names as folder names. Select the corresponding Team branches before comparing files.
 
@@ -171,6 +173,12 @@ To update the generated files, edit the [template](templates/d-compat-branch.yml
 [wiblio-logo-generator-d-compat]: https://github.com/voebb/wiblio-logo-generator/blob/push/team-20261214/.github/workflows/d-compat-branch.yml
 [wiblio-logo-generator-badge]: https://github.com/voebb/wiblio-logo-generator/actions/workflows/discourse-plugin.yml/badge.svg?branch=push%2Fteam-20261214
 [wiblio-logo-generator-runs]: https://github.com/voebb/wiblio-logo-generator/actions/workflows/discourse-plugin.yml?query=branch%3Apush%2Fteam-20261214
+[wiblio-office]: https://github.com/voebb/wiblio-office/tree/main
+[wiblio-office-ci]: https://github.com/voebb/wiblio-office/blob/main/.github/workflows/discourse-plugin.yml
+[wiblio-office-runs]: https://github.com/voebb/wiblio-office/actions/workflows/discourse-plugin.yml?query=branch%3Amain
+[office-core]: https://github.com/discourse/discourse/commit/05445c3bf999c5502ccbe1e13539a15e88d9c9a9
+[office-source]: https://github.com/rstockm/discourse-nextcloud-word
+[office-author]: https://github.com/rstockm
 [wiblio-pdf-viewer]: https://github.com/voebb/wiblio-pdf-viewer
 [wiblio-pdf-viewer-ci]: https://github.com/voebb/wiblio-pdf-viewer/blob/push/team-20261214/.github/workflows/discourse-plugin.yml
 [wiblio-pdf-viewer-d-compat]: https://github.com/voebb/wiblio-pdf-viewer/blob/push/team-20261214/.github/workflows/d-compat-branch.yml
