@@ -19,7 +19,7 @@ Open a project to see its repository. Use **Team files** to inspect the CI and c
 | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
 | [Wiblio Theme][discourse-theme-wiblio]                      | [CI][discourse-theme-wiblio-ci] · [d‑compat][discourse-theme-wiblio-d-compat]                   | `main` [![CI on main][discourse-theme-wiblio-badge]][discourse-theme-wiblio-runs]                   |
 | [Calendar Event Hover][wiblio-calendar-event-hover]         | [CI][wiblio-calendar-event-hover-ci] · [d‑compat][wiblio-calendar-event-hover-d-compat]         | `main` [![CI on main][wiblio-calendar-event-hover-badge]][wiblio-calendar-event-hover-runs]         |
-| [Chat Bubbles][wiblio-chat-bubbles]                         | [CI][wiblio-chat-bubbles-ci] · [d‑compat][wiblio-chat-bubbles-d-compat]                         | [View runs][wiblio-chat-bubbles-actions]                                                            |
+| [Chat Bubbles][wiblio-chat-bubbles]                         | [CI][wiblio-chat-bubbles-ci] · [d‑compat][wiblio-chat-bubbles-d-compat]                         | `main` [![CI on main][wiblio-chat-bubbles-badge]][wiblio-chat-bubbles-runs]                         |
 | [Composer Improvements][wiblio-composer-improvements]       | [CI][wiblio-composer-improvements-ci] · [d‑compat][wiblio-composer-improvements-d-compat]       | `main` [![CI on main][wiblio-composer-improvements-badge]][wiblio-composer-improvements-runs]       |
 | [Status Update][wiblio-status-update]                       | [CI][wiblio-status-update-ci] · [d‑compat][wiblio-status-update-d-compat]                       | `main` [![CI on main][wiblio-status-update-badge]][wiblio-status-update-runs]                       |
 | [Topic Draft Confirmation][wiblio-topic-draft-confirmation] | [CI][wiblio-topic-draft-confirmation-ci] · [d‑compat][wiblio-topic-draft-confirmation-d-compat] | `main` [![CI on main][wiblio-topic-draft-confirmation-badge]][wiblio-topic-draft-confirmation-runs] |
@@ -57,7 +57,7 @@ Schedules run from the **default branch**. All times are UTC. The `release` and 
 | [wiblio-topic-type-selection][wiblio-topic-type-selection] | [Mon 02:17][wiblio-topic-type-selection-d-compat-branch-runs] | —                                                                                            |
 | [wiblio-pdf-viewer][wiblio-pdf-viewer]                     | [Mon 00:00][wiblio-pdf-viewer-d-compat-branch-runs]           | —                                                                                            |
 
-The [PDF viewer](https://github.com/voebb/wiblio-pdf-viewer/actions/workflows/discourse-plugin.yml?query=event%3Aschedule) also runs its plugin and browser tests on Mondays at 04:00.
+[Chat Bubbles](https://github.com/voebb/wiblio-chat-bubbles/actions/workflows/d-compat-branch.yml) and [Calendar Event Hover](https://github.com/voebb/wiblio-calendar-event-hover/actions/workflows/d-compat-branch.yml) check compatibility on Mondays at 02:17 UTC. The [PDF viewer](https://github.com/voebb/wiblio-pdf-viewer/actions/workflows/discourse-plugin.yml?query=event%3Aschedule) runs its plugin and browser tests at 04:00 UTC on the same day.
 
 The **Team schedule** sets all twelve compatibility jobs to Monday at 02:17 UTC once their workflows reach the default branch. The Wiblio community plugin moves its [`latest` build](https://github.com/voebb/wiblio/blob/push/team-20261214/.github/workflows/weekly-build.yml) to Sunday at 03:00.
 
@@ -135,7 +135,8 @@ To update the generated files, edit the [template](templates/d-compat-branch.yml
 [wiblio-chat-bubbles]: https://github.com/voebb/wiblio-chat-bubbles
 [wiblio-chat-bubbles-ci]: https://github.com/voebb/wiblio-chat-bubbles/blob/push/team-20261214/.github/workflows/discourse-theme.yml
 [wiblio-chat-bubbles-d-compat]: https://github.com/voebb/wiblio-chat-bubbles/blob/push/team-20261214/.github/workflows/d-compat-branch.yml
-[wiblio-chat-bubbles-actions]: https://github.com/voebb/wiblio-chat-bubbles/actions
+[wiblio-chat-bubbles-badge]: https://github.com/voebb/wiblio-chat-bubbles/actions/workflows/discourse-theme.yml/badge.svg?branch=main
+[wiblio-chat-bubbles-runs]: https://github.com/voebb/wiblio-chat-bubbles/actions/workflows/discourse-theme.yml?query=branch%3Amain
 [wiblio-composer-improvements]: https://github.com/voebb/wiblio-composer-improvements
 [wiblio-composer-improvements-ci]: https://github.com/voebb/wiblio-composer-improvements/blob/push/team-20261214/.github/workflows/discourse-theme.yml
 [wiblio-composer-improvements-d-compat]: https://github.com/voebb/wiblio-composer-improvements/blob/push/team-20261214/.github/workflows/d-compat-branch.yml
