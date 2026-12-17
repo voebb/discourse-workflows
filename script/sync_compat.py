@@ -22,6 +22,8 @@ PLUGINS = (
     "wiblio-topic-type-selection",
 )
 MINIMUM_RELEASES = {
+    "discourse-theme-wiblio": "2026.12",
+    "wiblio": "2026.12",
     "wiblio-logo-generator": "2026.12",
     "wiblio-office": "2026.10",
     "wiblio-pdf-viewer": "2026.12",

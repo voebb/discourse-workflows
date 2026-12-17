@@ -32,7 +32,7 @@ gh() {
 
 
 class CompatTest(unittest.TestCase):
-    def execute(self, index, expect=0, project="wiblio", **overrides):
+    def execute(self, index, expect=0, project="wiblio-easy-access", **overrides):
         workflow = render(project)
         minimum = workflow.split('MINIMUM: "')[1].split('"')[0]
         script = workflow.split("        run: |\n")[index].split("\n\n")[0]
@@ -89,10 +89,11 @@ class CompatTest(unittest.TestCase):
                 self.assertIn("uses: ./.github/workflows/discourse-plugin.yml", workflow)
                 self.assertIn("candidate_core: ${{ needs.release.outputs.core }}", workflow)
 
-    def test_plugins_requiring_december_core(self):
-        for name in ("wiblio-logo-generator", "wiblio-pdf-viewer"):
+    def test_projects_requiring_december_core(self):
+        for name in ("discourse-theme-wiblio", "wiblio", "wiblio-logo-generator", "wiblio-pdf-viewer"):
             with self.subTest(name=name):
-                self.assertIn('MINIMUM: "2026.12"', render(name))
+                self.assertNotIn("branch=", self.execute(1, project=name, STABLE="2026.11"))
+                self.assertIn("branch=d-compat/2026.12", self.execute(1, project=name, STABLE="2026.12"))
 
     def test_target_workflow_and_gate(self):
         for name in THEMES + PLUGINS:

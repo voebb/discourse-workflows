@@ -13,9 +13,9 @@
 
 **1 theme · 5 components · 8 plugins**
 
-Open a project to see its repository. The CI and compatibility links use `main` for Office and Reviews. The other links to workflow files use the Team branch.
+Open a project to see its repository. Workflow files, badges and CI run links point to `main`.
 
-| Theme and components                                        | Team files                                                                                      | CI runs                                                                                             |
+| Theme and components                                        | Workflow files                                                                                  | CI runs                                                                                             |
 | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
 | [Wiblio Theme][discourse-theme-wiblio]                      | [CI][discourse-theme-wiblio-ci] · [d‑compat][discourse-theme-wiblio-d-compat]                   | `main` [![CI on main][discourse-theme-wiblio-badge]][discourse-theme-wiblio-runs]                   |
 | [Calendar Event Hover][wiblio-calendar-event-hover]         | [CI][wiblio-calendar-event-hover-ci] · [d‑compat][wiblio-calendar-event-hover-d-compat]         | `main` [![CI on main][wiblio-calendar-event-hover-badge]][wiblio-calendar-event-hover-runs]         |
@@ -27,15 +27,13 @@ Open a project to see its repository. The CI and compatibility links use `main` 
 | Plugins                                             | Workflow files                                                                          | CI runs                                                                                     |
 | --------------------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
 | [Wiblio Community][wiblio]                          | [CI][wiblio-ci] · [d‑compat][wiblio-d-compat]                                           | `main` [![CI on main][wiblio-badge]][wiblio-runs]                                           |
-| [Easy Access][wiblio-easy-access]                   | [CI][wiblio-easy-access-ci] · [d‑compat][wiblio-easy-access-d-compat]                   | `Team` [![CI on Team][wiblio-easy-access-badge]][wiblio-easy-access-runs]                   |
-| [Imprint][wiblio-imprint]                           | [CI][wiblio-imprint-ci] · [d‑compat][wiblio-imprint-d-compat]                           | `Team` [![CI on Team][wiblio-imprint-badge]][wiblio-imprint-runs]                           |
-| [Logo Generator][wiblio-logo-generator]             | [CI][wiblio-logo-generator-ci] · [d‑compat][wiblio-logo-generator-d-compat]             | `Team` [![CI on Team][wiblio-logo-generator-badge]][wiblio-logo-generator-runs]             |
+| [Easy Access][wiblio-easy-access]                   | [CI][wiblio-easy-access-ci] · [d‑compat][wiblio-easy-access-d-compat]                   | `main` [![CI on main][wiblio-easy-access-badge]][wiblio-easy-access-runs]                   |
+| [Imprint][wiblio-imprint]                           | [CI][wiblio-imprint-ci] · [d‑compat][wiblio-imprint-d-compat]                           | `main` [![CI on main][wiblio-imprint-badge]][wiblio-imprint-runs]                           |
+| [Logo Generator][wiblio-logo-generator]             | [CI][wiblio-logo-generator-ci] · [d‑compat][wiblio-logo-generator-d-compat]             | `main` [![CI on main][wiblio-logo-generator-badge]][wiblio-logo-generator-runs]             |
 | [Office][wiblio-office]                             | [CI][wiblio-office-ci] · [d‑compat][wiblio-office-d-compat]                             | `main` [![CI on main][wiblio-office-badge]][wiblio-office-runs]                             |
 | [PDF Viewer][wiblio-pdf-viewer]                     | [CI][wiblio-pdf-viewer-ci] · [d‑compat][wiblio-pdf-viewer-d-compat]                     | `main` [![CI on main][wiblio-pdf-viewer-badge]][wiblio-pdf-viewer-runs]                     |
 | [Reviews][wiblio-reviews]                           | [CI][wiblio-reviews-ci] · [d‑compat][wiblio-reviews-d-compat]                           | `main` [![CI on main][wiblio-reviews-badge]][wiblio-reviews-runs]                           |
-| [Topic Type Selection][wiblio-topic-type-selection] | [CI][wiblio-topic-type-selection-ci] · [d‑compat][wiblio-topic-type-selection-d-compat] | `Team` [![CI on Team][wiblio-topic-type-selection-badge]][wiblio-topic-type-selection-runs] |
-
-**Team** means `push/team-20261214`. Each badge opens the runs for its branch.
+| [Topic Type Selection][wiblio-topic-type-selection] | [CI][wiblio-topic-type-selection-ci] · [d‑compat][wiblio-topic-type-selection-d-compat] | `main` [![CI on main][wiblio-topic-type-selection-badge]][wiblio-topic-type-selection-runs] |
 
 <details>
 <summary><strong>Which Discourse versions do we test?</strong></summary>
@@ -50,25 +48,23 @@ Open a project to see its repository. The CI and compatibility links use `main` 
 
 ## Schedule
 
-Schedules run from the **default branch**. All times are UTC. The `release` and `latest` builds start at 03:00. Select a time or day to see the run history.
+GitHub runs schedules from each repository’s **default branch**. The table shows the schedules configured on `main`. All times are UTC. The `release` and `latest` builds start at 03:00. Select a time or day to see the run history.
 
 | Plugin                                                     | d-compat                                                      | release · latest                                                                             |
 | ---------------------------------------------------------- | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| [wiblio][wiblio]                                           | [Mon 00:00][wiblio-d-compat-branch-runs]                      | [Mon–Fri][wiblio-daily-build-runs] · [1st and 15th][wiblio-weekly-build-runs]                |
+| [wiblio][wiblio]                                           | [Mon 02:17][wiblio-d-compat-branch-runs]                      | [Mon–Fri][wiblio-daily-build-runs] · [Sun][wiblio-weekly-build-runs]                         |
 | [wiblio-easy-access][wiblio-easy-access]                   | [Mon 02:17][wiblio-easy-access-d-compat-branch-runs]          | [Mon–Fri][wiblio-easy-access-daily-build-runs] · [Sun][wiblio-easy-access-weekly-build-runs] |
 | [wiblio-imprint][wiblio-imprint]                           | [Mon 02:17][wiblio-imprint-d-compat-branch-runs]              | [Mon–Fri][wiblio-imprint-daily-build-runs] · [Sun][wiblio-imprint-weekly-build-runs]         |
 | [Office][wiblio-office]                                    | [Mon 02:17][wiblio-office-d-compat-branch-runs]               | —                                                                                            |
 | [wiblio-topic-type-selection][wiblio-topic-type-selection] | [Mon 02:17][wiblio-topic-type-selection-d-compat-branch-runs] | —                                                                                            |
-| [wiblio-pdf-viewer][wiblio-pdf-viewer]                     | [Mon 00:00][wiblio-pdf-viewer-d-compat-branch-runs]           | —                                                                                            |
+| [wiblio-pdf-viewer][wiblio-pdf-viewer]                     | [Mon 02:17][wiblio-pdf-viewer-d-compat-branch-runs]           | —                                                                                            |
 | [Reviews][wiblio-reviews]                                  | [Mon 02:17][wiblio-reviews-d-compat-branch-runs]              | [Mon–Fri][wiblio-reviews-daily-build-runs] · [Sun][wiblio-reviews-weekly-build-runs]         |
 
-[Chat Bubbles](https://github.com/voebb/wiblio-chat-bubbles/actions/workflows/d-compat-branch.yml) and [Calendar Event Hover](https://github.com/voebb/wiblio-calendar-event-hover/actions/workflows/d-compat-branch.yml) check compatibility on Mondays at 02:17 UTC. The [PDF viewer](https://github.com/voebb/wiblio-pdf-viewer/actions/workflows/discourse-plugin.yml?query=event%3Aschedule) runs its plugin and browser tests at 04:00 UTC on the same day.
-
-Reviews checks compatibility on Mondays at 02:17 UTC. Office and the projects on the **Team schedule** use the same time once their workflows reach the default branch. The Wiblio community plugin moves its [`latest` build](https://github.com/voebb/wiblio/blob/push/team-20261214/.github/workflows/weekly-build.yml) to Sunday at 03:00.
+The theme and its five components check compatibility on Mondays at 02:17 UTC. The [PDF viewer](https://github.com/voebb/wiblio-pdf-viewer/actions/workflows/discourse-plugin.yml?query=event%3Aschedule) runs its plugin and browser tests at 04:00 UTC on the same day.
 
 ## Compatibility
 
-The [compatibility template](templates/d-compat-branch.yml.in) covers all 14 Wiblio repositories. The first eligible stable release is **2026.10** for Office, **2026.12** for Logo Generator and PDF Viewer, and **2026.11** for the other eleven projects. Each run checks only the newest stable series. Set up and test older branches separately.
+The [compatibility template](templates/d-compat-branch.yml.in) covers the 14 projects listed under [Builds](#builds). The first eligible stable release is **2026.10** for Office, **2026.12** for Wiblio Theme, Wiblio Community, Logo Generator and PDF Viewer, and **2026.11** for the other nine projects. Each run checks only the newest stable series. Set up and test older branches separately.
 
 1. **Resolve** the newest stable `vYYYY.M.0` tag and the commit on `release/YYYY.M`. Below the minimum version, the job records a waiting message in the summary.
 2. **Test** the default branch against that Core commit before creating a missing `d-compat/YYYY.M` branch. If the default branch moves during the test, rerun the job.
@@ -83,9 +79,9 @@ For repositories using this template, open **Actions → Maintain d-compat branc
 | [Lint](.github/workflows/lint.yml)                                     | [Pull requests and pushes to main](https://github.com/voebb/discourse-workflows/actions/workflows/lint.yml) | Run compatibility tests, actionlint and Prettier.                                                 |
 | [Plugin CI](.github/workflows/plugin-ci.yml)                           | Wiblio and ZLB                                                                                              | Resolve `release` or a versioned release to a Core commit and run the plugin suite.               |
 | [Scheduled build](.github/workflows/scheduled-build.yml)               | Wiblio and ZLB                                                                                              | Resolve `floating_ref`. Scheduled runs skip plugin and Core commits that already passed together. |
-| [Create d-compat branch](.github/workflows/create-d-compat-branch.yml) | ZLB and Wiblio on `main`                                                                                    | Call the upstream branch workflow and start plugin CI when it creates a branch.                   |
+| [Create d-compat branch](.github/workflows/create-d-compat-branch.yml) | ZLB                                                                                                         | Call the upstream branch workflow and start plugin CI when it creates a branch.                   |
 
-On the Team branch, the Wiblio community plugin pins its shared CI and schedule to [`cbb89c8`](https://github.com/voebb/discourse-workflows/commit/cbb89c85327ffeb8140cf7db0bbb3ca0cf32ad6d). Easy Access and Imprint call Discourse directly for their scheduled builds.
+The Wiblio community plugin pins its shared CI and schedule to [`cbb89c8`](https://github.com/voebb/discourse-workflows/commit/cbb89c85327ffeb8140cf7db0bbb3ca0cf32ad6d). Easy Access and Imprint call Discourse directly for their scheduled builds.
 
 ## ZLB
 
@@ -117,7 +113,7 @@ make format-check
 <details>
 <summary><strong>Sync the 14 repositories with compatibility workflows</strong></summary>
 
-Check out the repositories listed under [Builds](#builds) alongside `discourse-workflows`, using the repository names as folder names. Use `main` for Office and Reviews. Check out the Team branch for the other projects before comparing files.
+Check out `main` for each repository listed under [Builds](#builds) alongside `discourse-workflows`. Use the repository names as folder names.
 
 ```sh
 python3 -B script/sync_compat.py --check
@@ -128,55 +124,55 @@ To update the generated files, edit the [template](templates/d-compat-branch.yml
 </details>
 
 [discourse-theme-wiblio]: https://github.com/voebb/discourse-theme-wiblio
-[discourse-theme-wiblio-ci]: https://github.com/voebb/discourse-theme-wiblio/blob/push/team-20261214/.github/workflows/discourse-theme.yml
-[discourse-theme-wiblio-d-compat]: https://github.com/voebb/discourse-theme-wiblio/blob/push/team-20261214/.github/workflows/d-compat-branch.yml
+[discourse-theme-wiblio-ci]: https://github.com/voebb/discourse-theme-wiblio/blob/main/.github/workflows/discourse-theme.yml
+[discourse-theme-wiblio-d-compat]: https://github.com/voebb/discourse-theme-wiblio/blob/main/.github/workflows/d-compat-branch.yml
 [discourse-theme-wiblio-badge]: https://github.com/voebb/discourse-theme-wiblio/actions/workflows/discourse-theme.yml/badge.svg?branch=main
 [discourse-theme-wiblio-runs]: https://github.com/voebb/discourse-theme-wiblio/actions/workflows/discourse-theme.yml?query=branch%3Amain
 [wiblio-calendar-event-hover]: https://github.com/voebb/wiblio-calendar-event-hover
-[wiblio-calendar-event-hover-ci]: https://github.com/voebb/wiblio-calendar-event-hover/blob/push/team-20261214/.github/workflows/discourse-theme.yml
-[wiblio-calendar-event-hover-d-compat]: https://github.com/voebb/wiblio-calendar-event-hover/blob/push/team-20261214/.github/workflows/d-compat-branch.yml
+[wiblio-calendar-event-hover-ci]: https://github.com/voebb/wiblio-calendar-event-hover/blob/main/.github/workflows/discourse-theme.yml
+[wiblio-calendar-event-hover-d-compat]: https://github.com/voebb/wiblio-calendar-event-hover/blob/main/.github/workflows/d-compat-branch.yml
 [wiblio-calendar-event-hover-badge]: https://github.com/voebb/wiblio-calendar-event-hover/actions/workflows/discourse-theme.yml/badge.svg?branch=main
 [wiblio-calendar-event-hover-runs]: https://github.com/voebb/wiblio-calendar-event-hover/actions/workflows/discourse-theme.yml?query=branch%3Amain
 [wiblio-chat-bubbles]: https://github.com/voebb/wiblio-chat-bubbles
-[wiblio-chat-bubbles-ci]: https://github.com/voebb/wiblio-chat-bubbles/blob/push/team-20261214/.github/workflows/discourse-theme.yml
-[wiblio-chat-bubbles-d-compat]: https://github.com/voebb/wiblio-chat-bubbles/blob/push/team-20261214/.github/workflows/d-compat-branch.yml
+[wiblio-chat-bubbles-ci]: https://github.com/voebb/wiblio-chat-bubbles/blob/main/.github/workflows/discourse-theme.yml
+[wiblio-chat-bubbles-d-compat]: https://github.com/voebb/wiblio-chat-bubbles/blob/main/.github/workflows/d-compat-branch.yml
 [wiblio-chat-bubbles-badge]: https://github.com/voebb/wiblio-chat-bubbles/actions/workflows/discourse-theme.yml/badge.svg?branch=main
 [wiblio-chat-bubbles-runs]: https://github.com/voebb/wiblio-chat-bubbles/actions/workflows/discourse-theme.yml?query=branch%3Amain
 [wiblio-composer-improvements]: https://github.com/voebb/wiblio-composer-improvements
-[wiblio-composer-improvements-ci]: https://github.com/voebb/wiblio-composer-improvements/blob/push/team-20261214/.github/workflows/discourse-theme.yml
-[wiblio-composer-improvements-d-compat]: https://github.com/voebb/wiblio-composer-improvements/blob/push/team-20261214/.github/workflows/d-compat-branch.yml
+[wiblio-composer-improvements-ci]: https://github.com/voebb/wiblio-composer-improvements/blob/main/.github/workflows/discourse-theme.yml
+[wiblio-composer-improvements-d-compat]: https://github.com/voebb/wiblio-composer-improvements/blob/main/.github/workflows/d-compat-branch.yml
 [wiblio-composer-improvements-badge]: https://github.com/voebb/wiblio-composer-improvements/actions/workflows/discourse-theme.yml/badge.svg?branch=main
 [wiblio-composer-improvements-runs]: https://github.com/voebb/wiblio-composer-improvements/actions/workflows/discourse-theme.yml?query=branch%3Amain
 [wiblio-status-update]: https://github.com/voebb/wiblio-status-update
-[wiblio-status-update-ci]: https://github.com/voebb/wiblio-status-update/blob/push/team-20261214/.github/workflows/discourse-theme.yml
-[wiblio-status-update-d-compat]: https://github.com/voebb/wiblio-status-update/blob/push/team-20261214/.github/workflows/d-compat-branch.yml
+[wiblio-status-update-ci]: https://github.com/voebb/wiblio-status-update/blob/main/.github/workflows/discourse-theme.yml
+[wiblio-status-update-d-compat]: https://github.com/voebb/wiblio-status-update/blob/main/.github/workflows/d-compat-branch.yml
 [wiblio-status-update-badge]: https://github.com/voebb/wiblio-status-update/actions/workflows/discourse-theme.yml/badge.svg?branch=main
 [wiblio-status-update-runs]: https://github.com/voebb/wiblio-status-update/actions/workflows/discourse-theme.yml?query=branch%3Amain
 [wiblio-topic-draft-confirmation]: https://github.com/voebb/wiblio-topic-draft-confirmation
-[wiblio-topic-draft-confirmation-ci]: https://github.com/voebb/wiblio-topic-draft-confirmation/blob/push/team-20261214/.github/workflows/discourse-theme.yml
-[wiblio-topic-draft-confirmation-d-compat]: https://github.com/voebb/wiblio-topic-draft-confirmation/blob/push/team-20261214/.github/workflows/d-compat-branch.yml
+[wiblio-topic-draft-confirmation-ci]: https://github.com/voebb/wiblio-topic-draft-confirmation/blob/main/.github/workflows/discourse-theme.yml
+[wiblio-topic-draft-confirmation-d-compat]: https://github.com/voebb/wiblio-topic-draft-confirmation/blob/main/.github/workflows/d-compat-branch.yml
 [wiblio-topic-draft-confirmation-badge]: https://github.com/voebb/wiblio-topic-draft-confirmation/actions/workflows/discourse-theme.yml/badge.svg?branch=main
 [wiblio-topic-draft-confirmation-runs]: https://github.com/voebb/wiblio-topic-draft-confirmation/actions/workflows/discourse-theme.yml?query=branch%3Amain
 [wiblio]: https://github.com/voebb/wiblio
-[wiblio-ci]: https://github.com/voebb/wiblio/blob/push/team-20261214/.github/workflows/discourse-plugin.yml
-[wiblio-d-compat]: https://github.com/voebb/wiblio/blob/push/team-20261214/.github/workflows/d-compat-branch.yml
+[wiblio-ci]: https://github.com/voebb/wiblio/blob/main/.github/workflows/discourse-plugin.yml
+[wiblio-d-compat]: https://github.com/voebb/wiblio/blob/main/.github/workflows/d-compat-branch.yml
 [wiblio-badge]: https://github.com/voebb/wiblio/actions/workflows/discourse-plugin.yml/badge.svg?branch=main
 [wiblio-runs]: https://github.com/voebb/wiblio/actions/workflows/discourse-plugin.yml?query=branch%3Amain
 [wiblio-easy-access]: https://github.com/voebb/wiblio-easy-access
-[wiblio-easy-access-ci]: https://github.com/voebb/wiblio-easy-access/blob/push/team-20261214/.github/workflows/discourse-plugin.yml
-[wiblio-easy-access-d-compat]: https://github.com/voebb/wiblio-easy-access/blob/push/team-20261214/.github/workflows/d-compat-branch.yml
-[wiblio-easy-access-badge]: https://github.com/voebb/wiblio-easy-access/actions/workflows/discourse-plugin.yml/badge.svg?branch=push%2Fteam-20261214
-[wiblio-easy-access-runs]: https://github.com/voebb/wiblio-easy-access/actions/workflows/discourse-plugin.yml?query=branch%3Apush%2Fteam-20261214
+[wiblio-easy-access-ci]: https://github.com/voebb/wiblio-easy-access/blob/main/.github/workflows/discourse-plugin.yml
+[wiblio-easy-access-d-compat]: https://github.com/voebb/wiblio-easy-access/blob/main/.github/workflows/d-compat-branch.yml
+[wiblio-easy-access-badge]: https://github.com/voebb/wiblio-easy-access/actions/workflows/discourse-plugin.yml/badge.svg?branch=main
+[wiblio-easy-access-runs]: https://github.com/voebb/wiblio-easy-access/actions/workflows/discourse-plugin.yml?query=branch%3Amain
 [wiblio-imprint]: https://github.com/voebb/wiblio-imprint
-[wiblio-imprint-ci]: https://github.com/voebb/wiblio-imprint/blob/push/team-20261214/.github/workflows/discourse-plugin.yml
-[wiblio-imprint-d-compat]: https://github.com/voebb/wiblio-imprint/blob/push/team-20261214/.github/workflows/d-compat-branch.yml
-[wiblio-imprint-badge]: https://github.com/voebb/wiblio-imprint/actions/workflows/discourse-plugin.yml/badge.svg?branch=push%2Fteam-20261214
-[wiblio-imprint-runs]: https://github.com/voebb/wiblio-imprint/actions/workflows/discourse-plugin.yml?query=branch%3Apush%2Fteam-20261214
+[wiblio-imprint-ci]: https://github.com/voebb/wiblio-imprint/blob/main/.github/workflows/discourse-plugin.yml
+[wiblio-imprint-d-compat]: https://github.com/voebb/wiblio-imprint/blob/main/.github/workflows/d-compat-branch.yml
+[wiblio-imprint-badge]: https://github.com/voebb/wiblio-imprint/actions/workflows/discourse-plugin.yml/badge.svg?branch=main
+[wiblio-imprint-runs]: https://github.com/voebb/wiblio-imprint/actions/workflows/discourse-plugin.yml?query=branch%3Amain
 [wiblio-logo-generator]: https://github.com/voebb/wiblio-logo-generator
-[wiblio-logo-generator-ci]: https://github.com/voebb/wiblio-logo-generator/blob/push/team-20261214/.github/workflows/discourse-plugin.yml
-[wiblio-logo-generator-d-compat]: https://github.com/voebb/wiblio-logo-generator/blob/push/team-20261214/.github/workflows/d-compat-branch.yml
-[wiblio-logo-generator-badge]: https://github.com/voebb/wiblio-logo-generator/actions/workflows/discourse-plugin.yml/badge.svg?branch=push%2Fteam-20261214
-[wiblio-logo-generator-runs]: https://github.com/voebb/wiblio-logo-generator/actions/workflows/discourse-plugin.yml?query=branch%3Apush%2Fteam-20261214
+[wiblio-logo-generator-ci]: https://github.com/voebb/wiblio-logo-generator/blob/main/.github/workflows/discourse-plugin.yml
+[wiblio-logo-generator-d-compat]: https://github.com/voebb/wiblio-logo-generator/blob/main/.github/workflows/d-compat-branch.yml
+[wiblio-logo-generator-badge]: https://github.com/voebb/wiblio-logo-generator/actions/workflows/discourse-plugin.yml/badge.svg?branch=main
+[wiblio-logo-generator-runs]: https://github.com/voebb/wiblio-logo-generator/actions/workflows/discourse-plugin.yml?query=branch%3Amain
 [wiblio-office]: https://github.com/voebb/wiblio-office/tree/main
 [wiblio-office-ci]: https://github.com/voebb/wiblio-office/blob/main/.github/workflows/discourse-plugin.yml
 [wiblio-office-d-compat]: https://github.com/voebb/wiblio-office/blob/main/.github/workflows/d-compat-branch.yml
@@ -186,8 +182,8 @@ To update the generated files, edit the [template](templates/d-compat-branch.yml
 [office-source]: https://github.com/rstockm/discourse-nextcloud-word
 [office-author]: https://github.com/rstockm
 [wiblio-pdf-viewer]: https://github.com/voebb/wiblio-pdf-viewer
-[wiblio-pdf-viewer-ci]: https://github.com/voebb/wiblio-pdf-viewer/blob/push/team-20261214/.github/workflows/discourse-plugin.yml
-[wiblio-pdf-viewer-d-compat]: https://github.com/voebb/wiblio-pdf-viewer/blob/push/team-20261214/.github/workflows/d-compat-branch.yml
+[wiblio-pdf-viewer-ci]: https://github.com/voebb/wiblio-pdf-viewer/blob/main/.github/workflows/discourse-plugin.yml
+[wiblio-pdf-viewer-d-compat]: https://github.com/voebb/wiblio-pdf-viewer/blob/main/.github/workflows/d-compat-branch.yml
 [wiblio-pdf-viewer-badge]: https://github.com/voebb/wiblio-pdf-viewer/actions/workflows/discourse-plugin.yml/badge.svg?branch=main
 [wiblio-pdf-viewer-runs]: https://github.com/voebb/wiblio-pdf-viewer/actions/workflows/discourse-plugin.yml?query=branch%3Amain
 [wiblio-reviews]: https://github.com/voebb/wiblio-reviews/tree/main
@@ -196,10 +192,10 @@ To update the generated files, edit the [template](templates/d-compat-branch.yml
 [wiblio-reviews-badge]: https://github.com/voebb/wiblio-reviews/actions/workflows/discourse-plugin.yml/badge.svg?branch=main
 [wiblio-reviews-runs]: https://github.com/voebb/wiblio-reviews/actions/workflows/discourse-plugin.yml?query=branch%3Amain
 [wiblio-topic-type-selection]: https://github.com/voebb/wiblio-topic-type-selection
-[wiblio-topic-type-selection-ci]: https://github.com/voebb/wiblio-topic-type-selection/blob/push/team-20261214/.github/workflows/discourse-plugin.yml
-[wiblio-topic-type-selection-d-compat]: https://github.com/voebb/wiblio-topic-type-selection/blob/push/team-20261214/.github/workflows/d-compat-branch.yml
-[wiblio-topic-type-selection-badge]: https://github.com/voebb/wiblio-topic-type-selection/actions/workflows/discourse-plugin.yml/badge.svg?branch=push%2Fteam-20261214
-[wiblio-topic-type-selection-runs]: https://github.com/voebb/wiblio-topic-type-selection/actions/workflows/discourse-plugin.yml?query=branch%3Apush%2Fteam-20261214
+[wiblio-topic-type-selection-ci]: https://github.com/voebb/wiblio-topic-type-selection/blob/main/.github/workflows/discourse-plugin.yml
+[wiblio-topic-type-selection-d-compat]: https://github.com/voebb/wiblio-topic-type-selection/blob/main/.github/workflows/d-compat-branch.yml
+[wiblio-topic-type-selection-badge]: https://github.com/voebb/wiblio-topic-type-selection/actions/workflows/discourse-plugin.yml/badge.svg?branch=main
+[wiblio-topic-type-selection-runs]: https://github.com/voebb/wiblio-topic-type-selection/actions/workflows/discourse-plugin.yml?query=branch%3Amain
 [wiblio-d-compat-branch-runs]: https://github.com/voebb/wiblio/actions/workflows/d-compat-branch.yml
 [wiblio-daily-build-runs]: https://github.com/voebb/wiblio/actions/workflows/daily-build.yml
 [wiblio-weekly-build-runs]: https://github.com/voebb/wiblio/actions/workflows/weekly-build.yml
