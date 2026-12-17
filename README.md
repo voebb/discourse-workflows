@@ -13,7 +13,7 @@
 
 **1 theme · 5 components · 7 plugins**
 
-Open a project to see its repository. The workflow links show the Team versions of CI and compatibility checks. Office maintains its own workflow on `main`.
+Open a project to see its repository. The CI and compatibility links point to `main` for Office and the Team branch for the other projects.
 
 | Theme and components                                        | Team files                                                                                      | CI runs                                                                                             |
 | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
@@ -30,7 +30,7 @@ Open a project to see its repository. The workflow links show the Team versions 
 | [Easy Access][wiblio-easy-access]                   | [CI][wiblio-easy-access-ci] · [d‑compat][wiblio-easy-access-d-compat]                   | `Team` [![CI on Team][wiblio-easy-access-badge]][wiblio-easy-access-runs]                   |
 | [Imprint][wiblio-imprint]                           | [CI][wiblio-imprint-ci] · [d‑compat][wiblio-imprint-d-compat]                           | `Team` [![CI on Team][wiblio-imprint-badge]][wiblio-imprint-runs]                           |
 | [Logo Generator][wiblio-logo-generator]             | [CI][wiblio-logo-generator-ci] · [d‑compat][wiblio-logo-generator-d-compat]             | `Team` [![CI on Team][wiblio-logo-generator-badge]][wiblio-logo-generator-runs]             |
-| [Wiblio Office][wiblio-office]                      | [CI on main][wiblio-office-ci]                                                          | `main` [View runs][wiblio-office-runs]                                                      |
+| [Wiblio Office][wiblio-office]                      | [CI][wiblio-office-ci] · [d‑compat][wiblio-office-d-compat]                             | `main` [View runs][wiblio-office-runs]                                                      |
 | [PDF Viewer][wiblio-pdf-viewer]                     | [CI][wiblio-pdf-viewer-ci] · [d‑compat][wiblio-pdf-viewer-d-compat]                     | `main` [![CI on main][wiblio-pdf-viewer-badge]][wiblio-pdf-viewer-runs]                     |
 | [Topic Type Selection][wiblio-topic-type-selection] | [CI][wiblio-topic-type-selection-ci] · [d‑compat][wiblio-topic-type-selection-d-compat] | `Team` [![CI on Team][wiblio-topic-type-selection-badge]][wiblio-topic-type-selection-runs] |
 
@@ -42,7 +42,7 @@ Open a project to see its repository. The workflow links show the Team versions 
 - **Theme and components** run against `latest`. Calendar Event Hover adds Node tests. Status Update also checks `release/2026.7`.
 - **Wiblio, Easy Access, Imprint and Topic Type Selection** test `release` and `latest`.
 - **Logo Generator** targets `latest`. **PDF Viewer** tests `latest`, Chromium and Firefox and adds `release` once stable Discourse reaches `2026.12`.
-- **[Wiblio Office][wiblio-office]** tests [Discourse 2026.10.0][office-core] on pushes to `main` and pull requests. The [original plugin][office-source] is by [Ralf Stockmann (@rstockm)][office-author].
+- **[Wiblio Office][wiblio-office]** pins [Discourse 2026.12.0-latest][office-core] for pushes and pull requests to `main`. Its minimum supported version is `2026.10.0`. The [original plugin][office-source] is by [Ralf Stockmann (@rstockm)][office-author].
 - **Compatibility branches** select their matching `release/YYYY.M`. The candidate check uses the exact Core commit.
 
 </details>
@@ -56,16 +56,17 @@ Schedules run from the **default branch**. All times are UTC. The `release` and 
 | [wiblio][wiblio]                                           | [Mon 00:00][wiblio-d-compat-branch-runs]                      | [Mon–Fri][wiblio-daily-build-runs] · [1st and 15th][wiblio-weekly-build-runs]                |
 | [wiblio-easy-access][wiblio-easy-access]                   | [Mon 02:17][wiblio-easy-access-d-compat-branch-runs]          | [Mon–Fri][wiblio-easy-access-daily-build-runs] · [Sun][wiblio-easy-access-weekly-build-runs] |
 | [wiblio-imprint][wiblio-imprint]                           | [Mon 02:17][wiblio-imprint-d-compat-branch-runs]              | [Mon–Fri][wiblio-imprint-daily-build-runs] · [Sun][wiblio-imprint-weekly-build-runs]         |
+| [wiblio-office][wiblio-office]                             | [Mon 02:17][wiblio-office-d-compat-branch-runs]               | —                                                                                            |
 | [wiblio-topic-type-selection][wiblio-topic-type-selection] | [Mon 02:17][wiblio-topic-type-selection-d-compat-branch-runs] | —                                                                                            |
 | [wiblio-pdf-viewer][wiblio-pdf-viewer]                     | [Mon 00:00][wiblio-pdf-viewer-d-compat-branch-runs]           | —                                                                                            |
 
 [Chat Bubbles](https://github.com/voebb/wiblio-chat-bubbles/actions/workflows/d-compat-branch.yml) and [Calendar Event Hover](https://github.com/voebb/wiblio-calendar-event-hover/actions/workflows/d-compat-branch.yml) check compatibility on Mondays at 02:17 UTC. The [PDF viewer](https://github.com/voebb/wiblio-pdf-viewer/actions/workflows/discourse-plugin.yml?query=event%3Aschedule) runs its plugin and browser tests at 04:00 UTC on the same day.
 
-The **Team schedule** sets all twelve compatibility jobs to Monday at 02:17 UTC once their workflows reach the default branch. The Wiblio community plugin moves its [`latest` build](https://github.com/voebb/wiblio/blob/push/team-20261214/.github/workflows/weekly-build.yml) to Sunday at 03:00.
+Office uses the Monday 02:17 UTC schedule once `main` is its default branch. The **Team schedule** sets the other twelve compatibility jobs to Monday at 02:17 UTC once their workflows reach the default branch. The Wiblio community plugin moves its [`latest` build](https://github.com/voebb/wiblio/blob/push/team-20261214/.github/workflows/weekly-build.yml) to Sunday at 03:00.
 
 ## Compatibility
 
-The [Team branch template](templates/d-compat-branch.yml.in) covers twelve Wiblio repositories. Office runs its own CI without a compatibility schedule. The first eligible stable release is **2026.11** for ten projects and **2026.12** for Logo Generator and PDF Viewer.
+The [compatibility template](templates/d-compat-branch.yml.in) covers all 13 Wiblio repositories. The first eligible stable release is **2026.10** for Office, **2026.12** for Logo Generator and PDF Viewer, and **2026.11** for the other ten projects. Each run checks only the newest stable series. Set up and test older branches separately.
 
 1. **Resolve** the newest stable `vYYYY.M.0` tag and the commit on `release/YYYY.M`. Below the minimum version, the job records a waiting message in the summary.
 2. **Test** the default branch against that Core commit before creating a missing `d-compat/YYYY.M` branch. If the default branch moves during the test, rerun the job.
@@ -112,9 +113,9 @@ make format-check
 ```
 
 <details>
-<summary><strong>Sync the twelve repositories with compatibility workflows</strong></summary>
+<summary><strong>Sync the 13 repositories with compatibility workflows</strong></summary>
 
-Check out the repositories listed under [Builds](#builds) alongside `discourse-workflows`, using the repository names as folder names. Select the corresponding Team branches before comparing files.
+Check out the repositories listed under [Builds](#builds) alongside `discourse-workflows`, using the repository names as folder names. Check out `main` for Office and the Team branch for the other projects before comparing files.
 
 ```sh
 python3 -B script/sync_compat.py --check
@@ -175,8 +176,9 @@ To update the generated files, edit the [template](templates/d-compat-branch.yml
 [wiblio-logo-generator-runs]: https://github.com/voebb/wiblio-logo-generator/actions/workflows/discourse-plugin.yml?query=branch%3Apush%2Fteam-20261214
 [wiblio-office]: https://github.com/voebb/wiblio-office/tree/main
 [wiblio-office-ci]: https://github.com/voebb/wiblio-office/blob/main/.github/workflows/discourse-plugin.yml
+[wiblio-office-d-compat]: https://github.com/voebb/wiblio-office/blob/main/.github/workflows/d-compat-branch.yml
 [wiblio-office-runs]: https://github.com/voebb/wiblio-office/actions/workflows/discourse-plugin.yml?query=branch%3Amain
-[office-core]: https://github.com/discourse/discourse/commit/05445c3bf999c5502ccbe1e13539a15e88d9c9a9
+[office-core]: https://github.com/discourse/discourse/commit/d89a9f5c051c2cccd37158d6f3e14ddfd707eba1
 [office-source]: https://github.com/rstockm/discourse-nextcloud-word
 [office-author]: https://github.com/rstockm
 [wiblio-pdf-viewer]: https://github.com/voebb/wiblio-pdf-viewer
@@ -198,6 +200,7 @@ To update the generated files, edit the [template](templates/d-compat-branch.yml
 [wiblio-imprint-d-compat-branch-runs]: https://github.com/voebb/wiblio-imprint/actions/workflows/d-compat-branch.yml
 [wiblio-imprint-daily-build-runs]: https://github.com/voebb/wiblio-imprint/actions/workflows/daily-build.yml
 [wiblio-imprint-weekly-build-runs]: https://github.com/voebb/wiblio-imprint/actions/workflows/weekly-build.yml
+[wiblio-office-d-compat-branch-runs]: https://github.com/voebb/wiblio-office/actions/workflows/d-compat-branch.yml
 [wiblio-topic-type-selection-d-compat-branch-runs]: https://github.com/voebb/wiblio-topic-type-selection/actions/workflows/d-compat-branch.yml
 [wiblio-pdf-viewer-d-compat-branch-runs]: https://github.com/voebb/wiblio-pdf-viewer/actions/workflows/d-compat-branch.yml
 [zlb-community-discourse-plugin-runs]: https://github.com/voebb/zlb-community/actions/workflows/discourse-plugin.yml

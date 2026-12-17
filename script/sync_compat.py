@@ -16,16 +16,22 @@ PLUGINS = (
     "wiblio-easy-access",
     "wiblio-imprint",
     "wiblio-logo-generator",
+    "wiblio-office",
     "wiblio-pdf-viewer",
     "wiblio-topic-type-selection",
 )
+MINIMUM_RELEASES = {
+    "wiblio-logo-generator": "2026.12",
+    "wiblio-office": "2026.10",
+    "wiblio-pdf-viewer": "2026.12",
+}
 
 
 def render(name):
     if name not in THEMES + PLUGINS:
         raise ValueError(name)
     ci = "discourse-theme.yml" if name in THEMES else "discourse-plugin.yml"
-    floor = "2026.12" if name in ("wiblio-logo-generator", "wiblio-pdf-viewer") else "2026.11"
+    floor = MINIMUM_RELEASES.get(name, "2026.11")
     template = (ROOT / "templates/d-compat-branch.yml.in").read_text()
     return template.replace("__CI__", ci).replace("__MINIMUM__", floor)
 

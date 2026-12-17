@@ -14,9 +14,9 @@ FAKE = r"""
 git() {
   [[ "$1" == ls-remote ]] || return 1
   echo "$GITHUB_SHA refs/tags/v2026.9.0"
-  echo "$GITHUB_SHA refs/tags/v2026.11.0"
+  echo "$GITHUB_SHA refs/tags/v$STABLE.0"
   echo "$GITHUB_SHA refs/tags/v2026.12.0-beta.1"
-  echo "$GITHUB_SHA refs/heads/release/2026.11"
+  echo "$GITHUB_SHA refs/heads/release/$STABLE"
 }
 gh() {
   case "$*" in
@@ -32,15 +32,18 @@ gh() {
 
 
 class CompatTest(unittest.TestCase):
-    def execute(self, index, expect=0, **overrides):
-        script = render("wiblio").split("        run: |\n")[index].split("\n\n")[0]
+    def execute(self, index, expect=0, project="wiblio", **overrides):
+        workflow = render(project)
+        minimum = workflow.split('MINIMUM: "')[1].split('"')[0]
+        script = workflow.split("        run: |\n")[index].split("\n\n")[0]
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "output"
             env = dict(PATH=os.environ["PATH"], GITHUB_REPOSITORY="test/repo",
                        GITHUB_OUTPUT=str(output), GITHUB_STEP_SUMMARY=directory+"/summary",
                        GITHUB_SERVER_URL="https://example.invalid", GITHUB_SHA=SHA,
                        RUN_SHA=SHA, EXPECTED=SHA, HEAD=SHA, EXISTING="", RESULT="success",
-                       BRANCH="d-compat/2026.11", DEFAULT_BRANCH="main", MINIMUM="2026.11")
+                       BRANCH="d-compat/2026.11", DEFAULT_BRANCH="main",
+                       MINIMUM=minimum, STABLE="2026.11")
             env.update(overrides)
             proc = subprocess.run(["bash", "-c", FAKE + textwrap.dedent(script)],
                                   env=env, capture_output=True, text=True, timeout=5)
@@ -54,7 +57,14 @@ class CompatTest(unittest.TestCase):
         self.assertIn("existing=" + OLD, self.execute(1, EXISTING=OLD))
 
     def test_minimum(self):
-        self.assertNotIn("branch=", self.execute(1, MINIMUM="2026.12"))
+        self.assertNotIn("branch=", self.execute(1, project="wiblio-pdf-viewer"))
+
+    def test_office_supports_stable_releases_from_october(self):
+        result = self.execute(1, project="wiblio-office", STABLE="2026.10")
+        self.assertIn("branch=d-compat/2026.10", result)
+        self.assertIn("core=" + SHA, result)
+        self.assertNotIn("branch=", self.execute(1, project="wiblio-office", STABLE="2026.9"))
+        self.assertNotIn("branch=", self.execute(1, STABLE="2026.10"))
 
     def test_create_only_at_checked_sha(self):
         self.assertIn("ref=refs/heads/d-compat/2026.11 -f sha=" + SHA, self.execute(2))
