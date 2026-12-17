@@ -18,7 +18,7 @@ PLUGINS = (
     "wiblio-logo-generator",
     "wiblio-office",
     "wiblio-pdf-viewer",
-    "wiblio-review",
+    "wiblio-reviews",
     "wiblio-topic-type-selection",
 )
 MINIMUM_RELEASES = {

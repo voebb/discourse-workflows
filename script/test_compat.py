@@ -80,7 +80,7 @@ class CompatTest(unittest.TestCase):
         for plugin in (
             "wiblio-easy-access",
             "wiblio-imprint",
-            "wiblio-review",
+            "wiblio-reviews",
             "wiblio-topic-type-selection",
         ):
             with self.subTest(plugin=plugin):
