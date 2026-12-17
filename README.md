@@ -26,15 +26,15 @@ Open a project to see its repository. The CI and compatibility links point to `m
 
 | Plugins                                             | Workflow files                                                                          | CI runs                                                                                     |
 | --------------------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| [Wiblio Community][wiblio]                          | [CI][wiblio-ci] · [d‑compat][wiblio-d-compat]                                           | `main` [View runs][wiblio-runs]                                                             |
+| [Wiblio Community][wiblio]                          | [CI][wiblio-ci] · [d‑compat][wiblio-d-compat]                                           | `main` [![CI on main][wiblio-badge]][wiblio-runs]                                           |
 | [Easy Access][wiblio-easy-access]                   | [CI][wiblio-easy-access-ci] · [d‑compat][wiblio-easy-access-d-compat]                   | `Team` [![CI on Team][wiblio-easy-access-badge]][wiblio-easy-access-runs]                   |
 | [Imprint][wiblio-imprint]                           | [CI][wiblio-imprint-ci] · [d‑compat][wiblio-imprint-d-compat]                           | `Team` [![CI on Team][wiblio-imprint-badge]][wiblio-imprint-runs]                           |
 | [Logo Generator][wiblio-logo-generator]             | [CI][wiblio-logo-generator-ci] · [d‑compat][wiblio-logo-generator-d-compat]             | `Team` [![CI on Team][wiblio-logo-generator-badge]][wiblio-logo-generator-runs]             |
-| [Wiblio Office][wiblio-office]                      | [CI][wiblio-office-ci] · [d‑compat][wiblio-office-d-compat]                             | `main` [View runs][wiblio-office-runs]                                                      |
+| [Office][wiblio-office]                             | [CI][wiblio-office-ci] · [d‑compat][wiblio-office-d-compat]                             | `main` [![CI on main][wiblio-office-badge]][wiblio-office-runs]                             |
 | [PDF Viewer][wiblio-pdf-viewer]                     | [CI][wiblio-pdf-viewer-ci] · [d‑compat][wiblio-pdf-viewer-d-compat]                     | `main` [![CI on main][wiblio-pdf-viewer-badge]][wiblio-pdf-viewer-runs]                     |
 | [Topic Type Selection][wiblio-topic-type-selection] | [CI][wiblio-topic-type-selection-ci] · [d‑compat][wiblio-topic-type-selection-d-compat] | `Team` [![CI on Team][wiblio-topic-type-selection-badge]][wiblio-topic-type-selection-runs] |
 
-**Team** means `push/team-20261214`. Each badge opens the runs for its branch. Use **View runs** where a public badge is unavailable.
+**Team** means `push/team-20261214`. Each badge opens the runs for its branch.
 
 <details>
 <summary><strong>Which Discourse versions do we test?</strong></summary>
@@ -42,7 +42,7 @@ Open a project to see its repository. The CI and compatibility links point to `m
 - **Theme and components** run against `latest`. Calendar Event Hover adds Node tests. Status Update also checks `release/2026.7`.
 - **Wiblio, Easy Access, Imprint and Topic Type Selection** test `release` and `latest`.
 - **Logo Generator** targets `latest`. **PDF Viewer** tests `latest`, Chromium and Firefox and adds `release` once stable Discourse reaches `2026.12`.
-- **[Wiblio Office][wiblio-office]** pins [Discourse 2026.12.0-latest][office-core] for pushes and pull requests to `main`. Its minimum supported version is `2026.10.0`. The [original plugin][office-source] is by [Ralf Stockmann (@rstockm)][office-author].
+- **[Office][wiblio-office]** pins [Discourse 2026.12.0-latest][office-core] for pushes and pull requests to `main`. Its minimum supported version is `2026.10.0`. The [original plugin][office-source] is by [Ralf Stockmann (@rstockm)][office-author].
 - **Compatibility branches** select their matching `release/YYYY.M`. The candidate check uses the exact Core commit.
 
 </details>
@@ -56,7 +56,7 @@ Schedules run from the **default branch**. All times are UTC. The `release` and 
 | [wiblio][wiblio]                                           | [Mon 00:00][wiblio-d-compat-branch-runs]                      | [Mon–Fri][wiblio-daily-build-runs] · [1st and 15th][wiblio-weekly-build-runs]                |
 | [wiblio-easy-access][wiblio-easy-access]                   | [Mon 02:17][wiblio-easy-access-d-compat-branch-runs]          | [Mon–Fri][wiblio-easy-access-daily-build-runs] · [Sun][wiblio-easy-access-weekly-build-runs] |
 | [wiblio-imprint][wiblio-imprint]                           | [Mon 02:17][wiblio-imprint-d-compat-branch-runs]              | [Mon–Fri][wiblio-imprint-daily-build-runs] · [Sun][wiblio-imprint-weekly-build-runs]         |
-| [wiblio-office][wiblio-office]                             | [Mon 02:17][wiblio-office-d-compat-branch-runs]               | —                                                                                            |
+| [Office][wiblio-office]                                    | [Mon 02:17][wiblio-office-d-compat-branch-runs]               | —                                                                                            |
 | [wiblio-topic-type-selection][wiblio-topic-type-selection] | [Mon 02:17][wiblio-topic-type-selection-d-compat-branch-runs] | —                                                                                            |
 | [wiblio-pdf-viewer][wiblio-pdf-viewer]                     | [Mon 00:00][wiblio-pdf-viewer-d-compat-branch-runs]           | —                                                                                            |
 
@@ -158,6 +158,7 @@ To update the generated files, edit the [template](templates/d-compat-branch.yml
 [wiblio]: https://github.com/voebb/wiblio
 [wiblio-ci]: https://github.com/voebb/wiblio/blob/push/team-20261214/.github/workflows/discourse-plugin.yml
 [wiblio-d-compat]: https://github.com/voebb/wiblio/blob/push/team-20261214/.github/workflows/d-compat-branch.yml
+[wiblio-badge]: https://github.com/voebb/wiblio/actions/workflows/discourse-plugin.yml/badge.svg?branch=main
 [wiblio-runs]: https://github.com/voebb/wiblio/actions/workflows/discourse-plugin.yml?query=branch%3Amain
 [wiblio-easy-access]: https://github.com/voebb/wiblio-easy-access
 [wiblio-easy-access-ci]: https://github.com/voebb/wiblio-easy-access/blob/push/team-20261214/.github/workflows/discourse-plugin.yml
@@ -177,6 +178,7 @@ To update the generated files, edit the [template](templates/d-compat-branch.yml
 [wiblio-office]: https://github.com/voebb/wiblio-office/tree/main
 [wiblio-office-ci]: https://github.com/voebb/wiblio-office/blob/main/.github/workflows/discourse-plugin.yml
 [wiblio-office-d-compat]: https://github.com/voebb/wiblio-office/blob/main/.github/workflows/d-compat-branch.yml
+[wiblio-office-badge]: https://github.com/voebb/wiblio-office/actions/workflows/discourse-plugin.yml/badge.svg?branch=main
 [wiblio-office-runs]: https://github.com/voebb/wiblio-office/actions/workflows/discourse-plugin.yml?query=branch%3Amain
 [office-core]: https://github.com/discourse/discourse/commit/d89a9f5c051c2cccd37158d6f3e14ddfd707eba1
 [office-source]: https://github.com/rstockm/discourse-nextcloud-word
