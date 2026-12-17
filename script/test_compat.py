@@ -77,7 +77,12 @@ class CompatTest(unittest.TestCase):
             self.execute(3, 1, RESULT=conclusion)
 
     def test_wiblio_plugins_use_release_gated_ci_from_2026_11(self):
-        for plugin in ("wiblio-easy-access", "wiblio-imprint", "wiblio-topic-type-selection"):
+        for plugin in (
+            "wiblio-easy-access",
+            "wiblio-imprint",
+            "wiblio-review",
+            "wiblio-topic-type-selection",
+        ):
             with self.subTest(plugin=plugin):
                 workflow = render(plugin)
                 self.assertIn('MINIMUM: "2026.11"', workflow)
